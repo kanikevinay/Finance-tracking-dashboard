@@ -1,0 +1,16 @@
+# Python cache and build artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+
+# Virtual environment
+.venv/
+venv/
+
+# Local runtime data
+*.db
+*.sqlite3
+
+# Editor
+.vscode/
