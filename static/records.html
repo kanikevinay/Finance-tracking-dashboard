@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Records</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Records</h1>
+          <p class="muted">Create and manage financial transactions</p>
+        </div>
+        <div class="role-control">
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect">
+            <option>Viewer</option>
+            <option>Analyst</option>
+            <option>Admin</option>
+          </select>
+          <button id="themeToggle" type="button" class="secondary">Dark Mode</button>
+        </div>
+      </header>
+
+      <nav>
+        <a href="/static/dashboard.html">Dashboard</a>
+        <a href="/static/records.html">Records</a>
+      </nav>
+
+      <section class="panel">
+        <h2>Filters</h2>
+        <div class="form-grid">
+          <select id="filterType">
+            <option value="">All Types</option>
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <input id="filterCategory" placeholder="Category" />
+          <button id="applyFilters" class="secondary">Apply Filters</button>
+        </div>
+      </section>
+
+      <section class="panel" id="recordFormSection">
+        <h2>Add New Transaction (Admin only)</h2>
+        <p id="formError" class="error"></p>
+        <div class="form-grid">
+          <input id="amount" type="number" step="0.01" min="0.01" placeholder="Amount" />
+          <select id="type">
+            <option value="income">Income</option>
+            <option value="expense">Expense</option>
+          </select>
+          <input id="category" placeholder="Category" />
+          <input id="date" type="date" />
+          <input id="description" placeholder="Description" />
+          <button id="addRecordBtn">Add Record</button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Transactions</h2>
+        <p id="recordsError" class="error"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Description</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="recordsTableBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

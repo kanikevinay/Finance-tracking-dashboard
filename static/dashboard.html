@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Finance Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div>
+          <h1>Finance Dashboard</h1>
+          <p class="muted">Role-based financial analytics view</p>
+        </div>
+        <div class="role-control">
+          <label for="roleSelect">Role</label>
+          <select id="roleSelect">
+            <option>Viewer</option>
+            <option>Analyst</option>
+            <option>Admin</option>
+          </select>
+          <button id="themeToggle" type="button" class="secondary">Dark Mode</button>
+        </div>
+      </header>
+
+      <nav>
+        <a href="/static/dashboard.html">Dashboard</a>
+        <a href="/static/records.html">Records</a>
+      </nav>
+
+      <section class="card-grid">
+        <div class="card">
+          <div>Total Income</div>
+          <div class="metric" id="incomeMetric">-</div>
+        </div>
+        <div class="card">
+          <div>Total Expense</div>
+          <div class="metric" id="expenseMetric">-</div>
+        </div>
+        <div class="card">
+          <div>Net Balance</div>
+          <div class="metric" id="netMetric">-</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Recent Transactions</h2>
+        <p id="dashboardError" class="error"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Type</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="recentTableBody"></tbody>
+        </table>
+      </section>
+    </div>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
