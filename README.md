@@ -1,3 +1,8 @@
+# Finance Tracking Dashboard
+
+🚀 Live Demo: https://finance-tracking-dashboard.onrender.com  
+📄 API Docs: https://finance-tracking-dashboard.onrender.com/docs
+
 # Finance Data Processing and Access Control Backend
 
 ## Project Title
