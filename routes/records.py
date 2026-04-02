@@ -18,6 +18,20 @@ router = APIRouter(prefix="/records", tags=["Records"])
     dependencies=[Depends(require_roles(UserRole.ADMIN))],
 )
 def create_record(payload: schemas.RecordCreate, db: Session = Depends(get_db)):
+    """
+    Create a new financial record (Admin only).
+    
+    Args:
+        payload: Record data (amount, type, category, date, description).
+        db: Database session.
+    
+    Returns:
+        Created record with assigned ID.
+    
+    Raises:
+        422: Validation error (invalid amount, date format, etc.).
+        403: Insufficient permissions.
+    """
     record = models.FinancialRecord(**payload.model_dump())
     db.add(record)
     db.commit()
@@ -36,6 +50,20 @@ def list_records(
     record_date: date | None = Query(default=None, alias="date"),
     db: Session = Depends(get_db),
 ):
+    """
+    List financial records with optional filtering (Analyst, Admin only).
+    
+    Query Parameters:
+        type: Filter by record type (income/expense).
+        category: Filter by category (case-insensitive substring match).
+        date: Filter by exact date (ISO format YYYY-MM-DD).
+    
+    Returns:
+        List of records sorted by date (newest first).
+    
+    Raises:
+        403: Insufficient permissions (Viewer cannot access).
+    """
     query = db.query(models.FinancialRecord)
 
     if record_type:
@@ -54,6 +82,22 @@ def list_records(
     dependencies=[Depends(require_roles(UserRole.ADMIN))],
 )
 def update_record(record_id: int, payload: schemas.RecordUpdate, db: Session = Depends(get_db)):
+    """
+    Update an existing financial record (Admin only).
+    
+    Args:
+        record_id: The ID of the record to update.
+        payload: Partial record data to update (only set fields are updated).
+        db: Database session.
+    
+    Returns:
+        Updated record object.
+    
+    Raises:
+        404: Record not found.
+        422: Validation error.
+        403: Insufficient permissions.
+    """
     record = db.query(models.FinancialRecord).filter(models.FinancialRecord.id == record_id).first()
     if not record:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Record not found.")
@@ -73,6 +117,20 @@ def update_record(record_id: int, payload: schemas.RecordUpdate, db: Session = D
     dependencies=[Depends(require_roles(UserRole.ADMIN))],
 )
 def delete_record(record_id: int, db: Session = Depends(get_db)):
+    """
+    Delete a financial record (Admin only).
+    
+    Args:
+        record_id: The ID of the record to delete.
+        db: Database session.
+    
+    Returns:
+        204 No Content on success.
+    
+    Raises:
+        404: Record not found.
+        403: Insufficient permissions.
+    """
     record = db.query(models.FinancialRecord).filter(models.FinancialRecord.id == record_id).first()
     if not record:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Record not found.")

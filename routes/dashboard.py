@@ -16,6 +16,14 @@ router = APIRouter(prefix="/dashboard", tags=["Dashboard"])
     dependencies=[Depends(require_roles(UserRole.VIEWER, UserRole.ANALYST, UserRole.ADMIN))],
 )
 def dashboard_summary(db: Session = Depends(get_db)):
+    """
+    Get dashboard summary with total income, expenses, and net balance.
+    
+    Available to: Viewer, Analyst, Admin
+    
+    Returns:
+        DashboardSummary with total_income, total_expense, net_balance.
+    """
     totals = (
         db.query(
             func.coalesce(
@@ -57,6 +65,14 @@ def dashboard_summary(db: Session = Depends(get_db)):
     dependencies=[Depends(require_roles(UserRole.VIEWER, UserRole.ANALYST, UserRole.ADMIN))],
 )
 def category_summary(db: Session = Depends(get_db)):
+    """
+    Get category-wise breakdown of income and expenses (ordered by amount).
+    
+    Available to: Viewer, Analyst, Admin
+    
+    Returns:
+        List of CategorySummaryItem with category, type, and total amount.
+    """
     rows = (
         db.query(
             models.FinancialRecord.category,
@@ -80,6 +96,14 @@ def category_summary(db: Session = Depends(get_db)):
     dependencies=[Depends(require_roles(UserRole.VIEWER, UserRole.ANALYST, UserRole.ADMIN))],
 )
 def recent_records(db: Session = Depends(get_db)):
+    """
+    Get the 5 most recent financial records for dashboard widget.
+    
+    Available to: Viewer, Analyst, Admin
+    
+    Returns:
+        List of up to 5 RecordOut objects sorted by date (newest first).
+    """
     return (
         db.query(models.FinancialRecord)
         .order_by(models.FinancialRecord.date.desc(), models.FinancialRecord.id.desc())
@@ -94,6 +118,14 @@ def recent_records(db: Session = Depends(get_db)):
     dependencies=[Depends(require_roles(UserRole.VIEWER, UserRole.ANALYST, UserRole.ADMIN))],
 )
 def monthly_summary(db: Session = Depends(get_db)):
+    """
+    Get monthly breakdown for trend analysis and budget planning.
+    
+    Available to: Viewer, Analyst, Admin
+    
+    Returns:
+        List of MonthlySummaryItem with month, income, expense, and balance.
+    """
     month_expr = func.strftime("%Y-%m", models.FinancialRecord.date)
 
     rows = (
