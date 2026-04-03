@@ -3,6 +3,8 @@
 🚀 Live Demo: https://finance-tracking-dashboard.onrender.com  
 📄 API Docs: https://finance-tracking-dashboard.onrender.com/docs
 
+Note: This project uses SQLite and is deployed on Render free tier, so data resets after inactivity.
+
 # Finance Data Processing and Access Control Backend
 
 ## Project Title
